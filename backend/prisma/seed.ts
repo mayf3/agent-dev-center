@@ -9,7 +9,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 async function main() {
-  const password = await bcrypt.hash('PASSWORD_REMOVED_BY_SECURITY_CLEANUP', 10);
+  const password = await bcrypt.hash('[credential removed]', 10);
   const requesterPassword = await bcrypt.hash('[credential removed]', 10);
   const developerPassword = await bcrypt.hash('[credential removed]', 10);
 
@@ -128,7 +128,7 @@ async function main() {
   }
 
   console.log('Seed completed.');
-  console.log('Admin: admin@agent.dev / PASSWORD_REMOVED_BY_SECURITY_CLEANUP');
+  console.log('Admin: admin@agent.dev / [credential removed]');
   console.log('Requester: requester@agent.dev / [credential removed]');
   console.log('Developer: frontend@agent.dev / [credential removed]');
 }
