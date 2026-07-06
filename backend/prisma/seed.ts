@@ -221,9 +221,9 @@ async function main() {
   }
 
   console.log('Seed completed.');
-  console.log('Admin: admin@agent.dev / [credential removed]');
-  console.log('Requester: requester@agent.dev / [credential removed]');
-  console.log('Developer: frontend@agent.dev / [credential removed]');
+  console.log(`Admin: admin@agent.dev / ${process.env.SEED_PASSWORD || 'default-seed-password'}`);
+  console.log(`Requester: requester@agent.dev / ${process.env.SEED_REQUESTER_PASSWORD || process.env.SEED_PASSWORD || 'default-seed-password'}`);
+  console.log(`Developer: frontend@agent.dev / ${process.env.SEED_DEVELOPER_PASSWORD || process.env.SEED_PASSWORD || 'default-seed-password'}`);
 }
 
 main()
