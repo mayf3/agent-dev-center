@@ -82,10 +82,10 @@ SSO 相关密钥散落在以下位置，每次变更需要手动同步：
 
 ```bash
 #!/bin/bash
-# 1. 从 ADC 获取登录令牌
+# 1. 设置 ADC_EMAIL、ADC_PASSWORD 环境变量后，从 ADC 获取登录令牌
 TOKEN=$(curl -sk -X POST 'https://<SERVER_IP>/api/auth/login' \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@agent.dev","password":"[credential removed]"}' \
+  --data-binary @- < <(python3 -c 'import json,os; print(json.dumps({"email": os.environ["ADC_EMAIL"], "password": os.environ["ADC_PASSWORD"]}))') \
   | python3 -c "import sys,json;print(json.load(sys.stdin)['accessToken'])")
 
 # 2. 用令牌调用其他服务
