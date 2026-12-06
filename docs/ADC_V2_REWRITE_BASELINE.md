@@ -207,10 +207,10 @@ production.
 
 Confirmed tracked callers outside ADC:
 
-1. `/Users/yanfenma/workspace/project/deploy-agent/sim.py` directly calls old ADC
+1. `$HOME/workspace/project/deploy-agent/sim.py` directly calls old ADC
    Requirement create, workflow assign/advance, Report create/QA review, and
    Requirement patch endpoints. `sim.sh` is part of the same simulator surface.
-2. `/Users/yanfenma/workspace/project/svc-okr/src/routes/reports/weekly.ts` reads
+2. `$HOME/workspace/project/svc-okr/src/routes/reports/weekly.ts` reads
    `GET /api/requirements?page=1&pageSize=200` at runtime and derives completed
    work from legacy `currentStep`.
 3. ADC's own poll and QA scripts consume old Task, Report, and Requirement APIs.

@@ -5,7 +5,7 @@ Status: PASS
 Stage: ADC_CLIENT_SMOKE_READY
 Audit date: 2026-07-16
 Mode: independent implementation review followed by a report-only commit
-Repository: /Users/yanfenma/workspace/project/agent-dev-center
+Repository: $HOME/workspace/project/agent-dev-center
 Branch: codex/adc-svc-workflow-client-v0
 Base: fc455f91d2b2a0fee49aaaa4874fbf9e8741c3e1
 Audited head: 3130c87160085fd540bda9010e8937a759e01df0
