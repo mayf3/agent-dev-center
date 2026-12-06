@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+: "${ADC_EMAIL:?Set ADC_EMAIL before running this script}"
+: "${SEED_PASSWORD:?Set SEED_PASSWORD before running this script}"
 # SSO 全链路集成测试
 set -uo pipefail
 
@@ -14,11 +16,11 @@ echo ""
 echo -n "[1/4] ADC 登录 ... "
 LOGIN=$(curl -sk -X POST "$ADC_URL/api/auth/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@agent.dev","password":"[credential removed]"}' \
+  --data-binary @- < <(python3 -c 'import json,os; print(json.dumps({"email": os.environ["ADC_EMAIL"], "password": os.environ["SEED_PASSWORD"]}))') \
   --connect-timeout 10 --max-time 20 2>/dev/null)
 TOKEN=$(echo "$LOGIN" | python3 -c "import sys,json;print(json.load(sys.stdin).get('accessToken',''))" 2>/dev/null)
 if [ -z "$TOKEN" ]; then echo "❌"; exit 1; fi
-echo "✅ ${TOKEN:0:20}..."
+echo "✅ authenticated"
 
 # Step 2: ADC self-test
 echo -n "[2/4] ADC 需求列表 ... "
